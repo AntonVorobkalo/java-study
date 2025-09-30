@@ -1,0 +1,38 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd">
+    <!--JUNIOR-разработчик. Чел, которому нужен другой чел и опора, чтобы он решал задачки.-->
+    <!--MIDDLE-разработчик. Чел, которому не нужен другой чел. Он может самостоятельно решить задачки.-->
+    <!--SENIOR-разработчик. Чел, которому не нужен другой чел. Чел, который может самостоятельно решить задачки. Чел, который решает задачки самым эффективным способом.-->
+    <changeSet id="create-book-genre-table" author="volpeqqe">
+        <createTable tableName="book_genre">
+            <column name="book_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="genre_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                tableName="book_genre"
+                columnNames="book_id, genre_id"
+                constraintName="pk_book_genre"/>
+
+        <addForeignKeyConstraint
+                baseTableName="book_genre"
+                baseColumnNames="book_id"
+                referencedTableName="book"
+                referencedColumnNames="id"
+                constraintName="fk_book_genre_book"/>
+
+        <addForeignKeyConstraint
+                baseTableName="book_genre"
+                baseColumnNames="genre_id"
+                referencedTableName="genre"
+                referencedColumnNames="id"
+                constraintName="fk_book_genre_genre"/>
+    </changeSet>
+
+</databaseChangeLog>

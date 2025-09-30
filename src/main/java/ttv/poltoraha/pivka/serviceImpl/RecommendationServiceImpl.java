@@ -98,15 +98,18 @@ public class RecommendationServiceImpl implements RecommendationService {
      */
     @Override
     public List<Quote> recommendQuoteByBook(Integer book_id) {
-        if (bookRepository.existsById(book_id)) {
+        //была странная проверка, что если книга существует то выкидываем исключение
+        if (!bookRepository.existsById(book_id)) {
             throw new EntityNotFoundException(String.format("Entity book with id = %s was not found", book_id));
         }
 
         val readings = readingRepository.findAllByBook_id(book_id);
 
+        //вроде как до этого сортировалось по возрастанию, но я добавил reversed и сортировка теперь по убыванию
         val topReader = readings.stream()
                 .map(Reading::getReader)
-                .sorted(Comparator.comparingInt(reader -> reader.getReadings().size()))
+                .distinct()
+                .sorted(Comparator.comparingInt((Reader r) -> r.getReadings().size()).reversed())
                 .limit(5)
                 .toList();
 

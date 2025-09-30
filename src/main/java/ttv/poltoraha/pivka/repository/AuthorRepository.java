@@ -1,6 +1,7 @@
 package ttv.poltoraha.pivka.repository;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -11,7 +12,7 @@ import java.util.List;
 
 // Репозиторий - это интерфейс, позволяющий нам писать изолированные от sql логики запросы в БД
 @Repository
-public interface AuthorRepository extends CrudRepository<Author, Integer> {
+public interface AuthorRepository extends JpaRepository<Author, Integer> {
 //    "SELECT * FROM AUTHOR WHERE author.avgRaiting= " + avgRaiting " ;"
     public List<Author> findAllByAvgRating(Double avgRating);
 
